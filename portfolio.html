@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My portfolio</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+            color: #1f2937;
+        }
+
+        header {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            box-sizing: border-box;
+        }
+
+        .hero-card {
+            width: 100%;
+            max-width: 1000px;
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            color: #111827;
+            text-align: center;
+        }
+
+        p {
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .auth-box {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .panel {
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 1.2rem;
+            background: #f9fafb;
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            margin-top: 0;
+            color: #4338ca;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+
+        label {
+            font-weight: 600;
+            color: #374151;
+        }
+
+        input {
+            padding: 0.8rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        input:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+        }
+
+        button {
+            background: #4f46e5;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 0.8rem 1rem;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 0.3rem;
+        }
+
+        button:hover {
+            background: #3730a3;
+        }
+
+        .message {
+            min-height: 1.2rem;
+            margin-top: 0.8rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .dashboard {
+            margin-top: 1.5rem;
+            border: 2px solid #c7d2fe;
+            border-radius: 16px;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, #eef2ff, #f8fafc);
+        }
+
+        .content-room {
+            border: 1px dashed #6366f1;
+            border-radius: 12px;
+            padding: 1rem;
+            background: white;
+            margin-top: 1rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .auth-box {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="hero-card">
+        <h1>WELCOME TO MACDONALD WAKHUNGU'S PORTFOLIO</h1>
+        <p>I'm glad that you will know me better by interacting with my details here.</p>
+
+        <div id="auth-box" class="auth-box">
+            <div class="panel">
+                <h2>Create account</h2>
+                <form id="signup-form">
+                    <label for="signup-name">ENTER YOUR FULL NAME:</label>
+                    <input type="text" placeholder="e.g macdonald wakhungu" id="signup-name" required>
+
+                    <label for="signup-email">ENTER YOUR EMAIL ADDRESS:</label>
+                    <input type="email" placeholder="e.g macdy@gmail.com" id="signup-email" required>
+
+                    <label for="signup-phone">ENTER YOUR PHONE NUMBER:</label>
+                    <input type="text" id="signup-phone" placeholder="e.g 07xxxxxxxx" required>
+
+                    <label for="signup-password">CREATE YOUR PASSWORD:</label>
+                    <input type="password" id="signup-password" placeholder="Enter your password" required>
+
+                    <button type="submit">Create account</button>
+                </form>
+            </div>
+
+            <div class="panel">
+                <h2>Login</h2>
+                <form id="login-form">
+                    <label for="login-phone">PHONE NUMBER:</label>
+                    <input type="text" id="login-phone" placeholder="e.g 07xxxxxxxx" required>
+
+                    <label for="login-password">PASSWORD:</label>
+                    <input type="password" id="login-password" placeholder="Enter your password" required>
+
+                    <button type="submit">Login</button>
+                </form>
+                <p id="auth-message" class="message"></p>
+            </div>
+        </div>
+
+        <section id="dashboard" class="dashboard hidden">
+            <h2 id="welcome-name">Welcome</h2>
+            <p>Thank you for logging in!</p>
+            <div class="content-room">
+                <h3>Here are my personal details, skills, and experience:</h3>
+                <p>LETS START.</p>
+            </div>
+        </section>
+    </div>
+</header>
+
+<script>
+    const signupForm = document.getElementById("signup-form");
+    const loginForm = document.getElementById("login-form");
+    const authBox = document.getElementById("auth-box");
+    const dashboard = document.getElementById("dashboard");
+    const authMessage = document.getElementById("auth-message");
+    const welcomeName = document.getElementById("welcome-name");
+
+    function saveUser(user) {
+        localStorage.setItem("portfolioUser", JSON.stringify(user));
+    }
+
+    function getStoredUser() {
+        const stored = localStorage.getItem("portfolioUser");
+        return stored ? JSON.parse(stored) : null;
+    }
+
+    function showDashboard(user) {
+        authBox.classList.add("hidden");
+        dashboard.classList.remove("hidden");
+        welcomeName.textContent = `Welcome, ${user.name || "friend"}!`;
+    }
+
+    async function submitToBackend(user) {
+        try {
+            const response = await fetch('/api/submit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(user)
+            });
+
+            if (!response.ok) {
+                throw new Error('Submission failed');
+            }
+
+            return await response.json();
+        } catch (error) {
+            console.error(error);
+            return null;
+        }
+    }
+
+    signupForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const user = {
+            name: document.getElementById("signup-name").value.trim(),
+            email: document.getElementById("signup-email").value.trim(),
+            phone: document.getElementById("signup-phone").value.trim(),
+            password: document.getElementById("signup-password").value
+        };
+
+        if (!user.name || !user.email || !user.phone || !user.password) {
+            authMessage.textContent = "Please fill in all fields to create your account.";
+            authMessage.style.color = "#b91c1c";
+            return;
+        }
+
+        saveUser(user);
+        await submitToBackend(user);
+        authMessage.textContent = "Account created successfully. You can now log in.";
+        authMessage.style.color = "#0f766e";
+        signupForm.reset();
+    });
+
+    loginForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const storedUser = getStoredUser();
+        const phone = document.getElementById("login-phone").value.trim();
+        const password = document.getElementById("login-password").value;
+
+        if (!storedUser) {
+            authMessage.textContent = "Create an account first before logging in.";
+            authMessage.style.color = "#b91c1c";
+            return;
+        }
+
+        if (storedUser.phone === phone && storedUser.password === password) {
+            showDashboard(storedUser);
+        } else {
+            authMessage.textContent = "Invalid phone number or password.";
+            authMessage.style.color = "#b91c1c";
+        }
+    });
+
+    const storedUser = getStoredUser();
+    if (storedUser) {
+        showDashboard(storedUser);
+    }
+</script>
+</body>
+</html>
